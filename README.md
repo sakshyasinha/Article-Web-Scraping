@@ -2,11 +2,13 @@
 
 ## About The Project
 
-This Python script is designed to scrape articles from The Guardian's technology section using their API. It fetches article data, extracts the titles and content, and then saves each article's content to separate text files. The text files are organized in a folder named with the current date and time of the scraping. You can customize the script by changing the URL to target different sections or sources on The Guardian's website. This script is useful for collecting and archiving articles for research or analysis.
+This Python script is designed to scrape articles from The Guardian's technology section using their API. It fetches article data, extracts the titles and content, and then saves each article's content to separate text files.  The text files are organized in a folder named with the current date and time of the scraping.
 
 ## Built With
 
- - Beautiful Soup
+- Beautiful Soup
+- Requests
+- Python-dotenv
 
 ## Getting Started
 
@@ -23,49 +25,72 @@ Follow these steps to install and set up the project directly from the GitHub re
    - Open your terminal or command prompt.
    - Navigate to the directory where you want to install the project.
    - Run the following command to clone the GitHub repository:
+
      ```
      git clone https://github.com/KalyanMurapaka45/Article-Web-Scraping.git
      ```
 
 2. **Create a Virtual Environment** (Optional but recommended)
-   - It's a good practice to create a virtual environment to manage project dependencies. Run the following command:
+   - It's a good practice to create a virtual environment to manage project dependencies.  Run the following command:
+
      ```
      conda create -p <Environment_Name> python==<python version> -y
      ```
 
 3. **Activate the Virtual Environment** (Optional)
    - Activate the virtual environment based on your operating system:
+
        ```
        conda activate <Environment_Name>/
        ```
 
 4. **Install Dependencies**
    - Navigate to the project directory:
+
      ```
-     cd [project_directory]
+     cd Article-Web-Scraping
      ```
+
    - Run the following command to install project dependencies:
+
      ```
      pip install -r requirements.txt
      ```
 
-5. **Run the Project**
-   - Start the project by running the appropriate command.
+5. **Configure Environment Variables**
+   - Create a `.env` file in the project root directory:
+
+     ```
+     cp .env.example .env
+     ```
+
+   - Open the `.env` file and add your Guardian API key:
+
+     ```
+     GUARDIAN_API_KEY=your_actual_api_key_here
+     ```
+
+   - See the [Guardian API Key](#guardian-api-key) section below for instructions on obtaining an API key.
+
+6. **Run the Project**
+   - Start the project by running the appropriate command:
+
      ```
      python app.py
      ```
 
-6. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.
-   
-  
+   - Articles will be saved in the `saved_articles` directory with timestamped folders.
+
+7. **Access the Project**
+   - Check the `saved_articles` folder for the scraped articles organized by date and time.
+
 ## Usage and Configuration
 
 ### Guardian API Key
 
 This project requires an API key from The Guardian to fetch article data. If you don't already have one, you can obtain an API key by following these steps:
 
-1. Visit The Guardian Developer Portal: [The Guardian API Developer Portal](https://open-platform.theguardian.com/access/)
+1. Visit The Guardian Developer Portal:  [The Guardian API Developer Portal](https://open-platform.theguardian.com/access/)
 
 2. Sign up for an account or log in if you already have one.
 
@@ -73,13 +98,25 @@ This project requires an API key from The Guardian to fetch article data. If you
 
 ### Configuration
 
-Once you have obtained your API key, you need to configure the project to use it. Here's how to do it:
+Once you have obtained your API key, you need to configure the project to use it:
 
-1. Open the Python script where you make the API request (the one with the URL to The Guardian's API).
+1. Copy the `.env.example` file to create a new `.env` file:
 
-2. Locate the `URL` variable that contains the API request URL.
+   ```bash
+   cp .env.example . env
+   ```
 
-3. In the URL, replace `YOUR_API_KEY` with the actual API key you obtained from The Guardian.
+2. Open the `.env` file in a text editor.
+
+3. Replace `your_api_key_here` with your actual Guardian API key:
+
+   ```
+   GUARDIAN_API_KEY=your_actual_api_key_here
+   ```
+
+4. Save the file.  The `.env` file is already included in `.gitignore` to prevent accidentally committing your API key.
+
+**Important:** Never commit your `.env` file or share your API key publicly.
 
 ## Contributing
 
@@ -96,14 +133,12 @@ Don't forget to give the project a star! Thanks again!
 
 ## License
 
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
+Distributed under the GNU General Public License v3.0.  See `LICENSE` for more information.
 
 ## Contact
 
-Hema Kalyan Murapaka - [kalyanmurapaka274@gmail.com](mailto:kalyanmurapaka274@gmail.com)
-
+Hema Kalyan Murapaka - [kalyanmurapaka274@gmail.com](mailto:kalyanmurapaka274@gmail. com)
 
 ## Acknowledgements
 
-We'd like to extend our gratitude to all individuals and organizations who have played a role in the development and success of this project. Your support, whether through contributions, inspiration, or encouragement, has been invaluable. Thank you for being a part of our journey.
+We'd like to extend our gratitude to all individuals and organizations who have played a role in the development and success of this project.  Your support, whether through contributions, inspiration, or encouragement, has been invaluable.  Thank you for being a part of this journey.
